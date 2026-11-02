@@ -5,6 +5,9 @@ const puppeteer = require("puppeteer")
 
 const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_GENAI_API_KEY })
 
+// Model ka naam ek hi jagah se (.env ki GEMINI_MODEL), na ho to default
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash"
+
 
 const interviewReportSchema = z.object({
     matchScore: z.number().describe("A score between 0 and 100 indicating how well the candidate's profile matches the job describe"),
@@ -43,23 +46,23 @@ async function generateWithRetry(params, retries = 3) {
         }
     }
 }
+
 async function generateInterviewReport({ resume, selfDescription, jobDescription }) {
     const prompt = `Generate an interview report for a candidate with the following details:
                         Resume: ${resume}
                         Self Description: ${selfDescription}
                         Job Description: ${jobDescription}
 `
- 
-     const response = await generateWithRetry({
-    model:"gemini-3.5-flash",
-    contents:prompt,
-    config:{
-        responseMimeType:"application/json",
-       responseJsonSchema: z.toJSONSchema(interviewReportSchema)
-    }
 
-   }) 
-  return JSON.parse(response.text)
+    const response = await generateWithRetry({
+        model: MODEL,
+        contents: prompt,
+        config: {
+            responseMimeType: "application/json",
+            responseJsonSchema: z.toJSONSchema(interviewReportSchema)
+        }
+    })
+    return JSON.parse(response.text)
 }
 
 async function generatePdfFromHtml(htmlContent) {
@@ -88,7 +91,7 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
     })
 
 
-     const prompt = `Generate resume for a candidate with the following details:
+    const prompt = `Generate resume for a candidate with the following details:
                         Resume: ${resume}
                         Self Description: ${selfDescription}
                         Job Description: ${jobDescription}
@@ -101,8 +104,8 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
                         The resume should not be so lengthy, it should ideally be 1-2 pages long when converted to PDF. Focus on quality rather than quantity and make sure to include all the relevant information that can increase the candidate's chances of getting an interview call for the given job description.
                     `
 
-       const response = await generateWithRetry({
-        model: "gemini-3.5-flash-lite",
+    const response = await generateWithRetry({
+        model: MODEL,
         contents: prompt,
         config: {
             responseMimeType: "application/json",
@@ -112,7 +115,7 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
 
 
     const jsonContent = JSON.parse(response.text)
-     const pdfBuffer = await generatePdfFromHtml(jsonContent.html)
+    const pdfBuffer = await generatePdfFromHtml(jsonContent.html)
 
     return pdfBuffer
 

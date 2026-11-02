@@ -478,3 +478,30 @@ $severity-low: #3fb950;
         border-color: rgba($severity-low, 0.25);
     }
 }
+
+// ── Nav action buttons (Mock Interview + Download Resume) ────────────────────
+.nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    .button {
+        width: 100%;
+    }
+
+    .secondary-button {
+        background-color: #1c2230;
+        color: #e6edf3;
+        border: 1px solid #2a3348;
+    }
+
+    .button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &__error {
+        color: #ff4d4d;
+        font-size: 0.8rem;
+    }
+}
