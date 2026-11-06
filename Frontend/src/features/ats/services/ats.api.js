@@ -5,11 +5,11 @@ const api = axios.create({
     withCredentials: true
 })
 
-/** Server ka error message nikaalta hai (agar hai), warna default */
+
 export const getErrorMessage = (error, fallback = "Something went wrong. Please try again.") =>
     error?.response?.data?.message || fallback
 
-// resumeText optional hai: dene par original resume ki jagah wahi text analyze hota hai
+
 export const analyzeResume = async (interviewReportId, body = {}) => {
     const response = await api.post(`/api/ats/analyze/${interviewReportId}`, body)
     return response.data

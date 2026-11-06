@@ -1,8 +1,6 @@
 import { useState, useEffect, useCallback } from "react"
 import { getRoadmapProgress, setRoadmapTask, getErrorMessage } from "../services/progress.api"
 
-// Roadmap ke tasks ka tick/untick state.
-// "completed" ek Set hai jisme keys hoti hain: `${day}-${taskIndex}` (jaise "2-0")
 export const useRoadmapProgress = (interviewId) => {
     const [ completed, setCompleted ] = useState(() => new Set())
     const [ error, setError ] = useState("")
@@ -21,7 +19,7 @@ export const useRoadmapProgress = (interviewId) => {
     const toggleTask = useCallback(async (day, taskIndex, done) => {
         const key = `${day}-${taskIndex}`
 
-        // Optimistic update: pehle UI badlo (turant response), phir server ko batao
+
         setCompleted(prev => {
             const next = new Set(prev)
             if (done) next.add(key); else next.delete(key)
@@ -32,7 +30,7 @@ export const useRoadmapProgress = (interviewId) => {
             await setRoadmapTask(interviewId, { day, taskIndex, done })
             setError("")
         } catch (err) {
-            // Server fail hua -> UI ko wapas purani state par le jao
+           
             setCompleted(prev => {
                 const next = new Set(prev)
                 if (done) next.delete(key); else next.add(key)

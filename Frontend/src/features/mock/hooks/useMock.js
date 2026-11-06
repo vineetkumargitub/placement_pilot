@@ -7,11 +7,11 @@ import {
     getErrorMessage
 } from "../services/mock.api"
 
-// Is feature ka state sirf mock pages ko chahiye, isliye Context ki jagah simple local state.
+
 export const useMock = () => {
     const [ session, setSession ] = useState(null)
-    const [ loading, setLoading ] = useState(false)      // session load ho raha hai
-    const [ submitting, setSubmitting ] = useState(false) // answer evaluate / finish ho raha hai
+    const [ loading, setLoading ] = useState(false)      
+    const [ submitting, setSubmitting ] = useState(false)
     const [ error, setError ] = useState("")
 
     const startMock = useCallback(async (interviewReportId, options) => {
@@ -49,7 +49,7 @@ export const useMock = () => {
         setError("")
         try {
             const data = await submitMockAnswer(sessionId, { questionIndex, answer })
-            // local session mein updated question daal do (dobara fetch nahi karna)
+     
             setSession(prev => {
                 if (!prev) return prev
                 const questions = [ ...prev.questions ]

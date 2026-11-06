@@ -54,7 +54,7 @@ const AtsAnalyzer = () => {
     }
 
     const latest = analyses[ 0 ]
-    // history chronological (purana -> naya) taaki trend dikhe
+    
     const trend = [ ...analyses ].reverse()
 
     const backToReport = () => navigate(`/interview/${interviewId}`)

@@ -8,7 +8,7 @@ const scoreClass = (s) => s >= 80 ? "score--high" : s >= 60 ? "score--mid" : "sc
 const formatDate = (d) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" })
 const activityLevel = (count) => count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : 3
 
-// ── Chhota SVG line chart (koi chart library install nahi karni padi) ──────────
+
 const LineChart = ({ points, color }) => {
     const W = 360, H = 170
     const pad = { l: 32, r: 12, t: 12, b: 26 }

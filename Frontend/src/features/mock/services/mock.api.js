@@ -5,7 +5,6 @@ const api = axios.create({
     withCredentials: true
 })
 
-/** Server ke error message ko nikaalta hai (agar hai), warna default */
 export const getErrorMessage = (error, fallback = "Something went wrong. Please try again.") =>
     error?.response?.data?.message || fallback
 

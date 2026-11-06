@@ -95,7 +95,7 @@ const MockInterview = () => {
 
     const [ current, setCurrent ] = useState(0)
     const [ answer, setAnswer ] = useState("")
-    const [ editing, setEditing ] = useState(false)   // answered question ko dobara try karna
+    const [ editing, setEditing ] = useState(false)   
     const [ listening, setListening ] = useState(false)
     const initialised = useRef(false)
     const recognitionRef = useRef(null)
@@ -106,7 +106,7 @@ const MockInterview = () => {
         loadSession(sessionId)
     }, [ sessionId, loadSession ])
 
-    // pehli baar load hone par pehle unanswered question par jao
+   
     useEffect(() => {
         if (session && !initialised.current) {
             const firstUnanswered = session.questions.findIndex(q => !q.answered)
@@ -115,7 +115,7 @@ const MockInterview = () => {
         }
     }, [ session ])
 
-    // page chhodte waqt mic band
+    
     useEffect(() => () => recognitionRef.current?.stop(), [])
 
     const stopMic = () => {
