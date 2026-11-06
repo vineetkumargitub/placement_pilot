@@ -1,0 +1,230 @@
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$bg-panel: #1c2230;
+$bg-input: #1e2535;
+$border-color: #2a3348;
+$text-primary: #e6edf3;
+$text-muted: #7d8590;
+$accent: #ff2d78;
+$good: #3fb950;
+$mid: #f5a623;
+$bad: #ff4d4d;
+
+.ats-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg-page;
+    color: $text-primary;
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.ats-card {
+    width: 100%;
+    max-width: 900px;
+    height: fit-content;
+    background-color: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ats-title { font-size: 1.6rem; }
+.ats-subtitle { color: $text-muted; margin-top: -0.5rem; }
+.ats-h2 { font-size: 1.1rem; margin-top: 0.75rem; }
+.ats-hint { color: $text-muted; font-size: 0.85rem; }
+.ats-error { color: $bad; font-size: 0.9rem; }
+
+.ats-link {
+    background: none;
+    border: none;
+    color: $accent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0;
+    &:hover { text-decoration: underline; }
+}
+
+.ats-empty {
+    background: $bg-panel;
+    border: 1px dashed $border-color;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    color: $text-muted;
+    text-align: center;
+}
+
+// ── scores ──
+.ats-scores {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+    background: $bg-panel;
+    border: 1px solid $border-color;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+.ats-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    &__label { font-size: 0.78rem; color: $text-muted; text-transform: uppercase; letter-spacing: 0.05em; }
+}
+.ats-ring {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 5px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    span { font-size: 1.5rem; font-weight: 700; }
+    small { font-size: 0.75rem; color: $text-muted; margin-top: 0.4rem; }
+    &--big { width: 116px; height: 116px; border-width: 7px; span { font-size: 2.2rem; } }
+    &.score--high { border-color: $good; }
+    &.score--mid { border-color: $mid; }
+    &.score--low { border-color: $bad; }
+}
+.ats-summary {
+    flex: 1;
+    min-width: 240px;
+    font-size: 0.93rem;
+    line-height: 1.65;
+}
+
+.ats-chip {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    &.score--high { background: rgba(63, 185, 80, 0.15); color: $good; }
+    &.score--mid { background: rgba(245, 166, 35, 0.15); color: $mid; }
+    &.score--low { background: rgba(255, 77, 77, 0.15); color: $bad; }
+}
+
+.ats-trend {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    &__label { color: $text-muted; font-size: 0.82rem; margin-right: 0.4rem; }
+    &__item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    &__arrow { color: $text-muted; }
+}
+
+.ats-fixes {
+    padding-left: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    li { font-size: 0.93rem; line-height: 1.55; }
+}
+
+// ── keywords ──
+.ats-kw-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.ats-kw-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: $text-muted; }
+.ats-kw-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ats-kw {
+    font-size: 0.82rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    &--found { background: rgba(63, 185, 80, 0.12); color: $good; }
+    &--missing { background: rgba(255, 77, 77, 0.12); color: $bad; }
+    &--missing.ats-kw--high { border-color: $bad; font-weight: 600; }
+    &--missing.ats-kw--medium { border-color: rgba(255, 77, 77, 0.45); }
+}
+
+// ── sections ──
+.ats-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 0.9rem; }
+.ats-section {
+    background: $bg-panel;
+    border: 1px solid $border-color;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    &__head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; h3 { font-size: 0.98rem; } }
+    &__feedback { font-size: 0.9rem; line-height: 1.55; }
+    ul { padding-left: 1.2rem; li { font-size: 0.88rem; line-height: 1.55; color: $text-muted; } }
+}
+.ats-bar {
+    height: 6px;
+    background: $bg-card;
+    border-radius: 999px;
+    overflow: hidden;
+    &__fill {
+        height: 100%;
+        transition: width 0.4s ease;
+        &.score--high { background: $good; }
+        &.score--mid { background: $mid; }
+        &.score--low { background: $bad; }
+    }
+}
+
+// ── rewrites ──
+.ats-rewrite {
+    background: $bg-panel;
+    border: 1px solid $border-color;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    p { font-size: 0.9rem; line-height: 1.55; }
+    span {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-right: 0.6rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+    }
+    &__old { color: $text-muted; span { background: rgba(255, 77, 77, 0.15); color: $bad; } }
+    &__new span { background: rgba(63, 185, 80, 0.15); color: $good; }
+    &__why { color: $text-muted; font-size: 0.82rem; font-style: italic; }
+}
+
+// ── run area ──
+.ats-run {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $border-color;
+    align-items: flex-start;
+}
+.ats-toggle { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer; }
+.ats-textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    background: $bg-input;
+    color: $text-primary;
+    border: 1px solid $border-color;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    outline: none;
+    &:focus { border-color: $accent; }
+}
+.ats-counter { color: $text-muted; font-size: 0.8rem; margin-top: -0.4rem; }
+
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 700px) {
+    .ats-sections { grid-template-columns: 1fr; }
+}
