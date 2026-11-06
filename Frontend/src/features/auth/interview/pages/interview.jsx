@@ -4,6 +4,7 @@ import { useInterview } from "../hooks/useInterview.js";
 import { useNavigate, useParams } from 'react-router'
 import Loader from "../../components/Loader"
 import { useMock } from "../../../mock/hooks/useMock"
+import { useRoadmapProgress } from "../../../progress/hooks/useRoadmapProgress"
 
 
 const NAV_ITEMS = [
@@ -40,22 +41,36 @@ const QuestionCard = ({ item, index }) => {
     )
 }
 
-const RoadMapDay = ({ day }) => (
-    <div className='roadmap-day'>
-        <div className='roadmap-day__header'>
-            <span className='roadmap-day__badge'>Day {day.day}</span>
-            <h3 className='roadmap-day__focus'>{day.focus}</h3>
+const RoadMapDay = ({ day, completed, onToggle }) => {
+    const doneCount = day.tasks.filter((_, i) => completed.has(`${day.day}-${i}`)).length
+
+    return (
+        <div className='roadmap-day'>
+            <div className='roadmap-day__header'>
+                <span className='roadmap-day__badge'>Day {day.day}</span>
+                <h3 className='roadmap-day__focus'>{day.focus}</h3>
+                <span className='roadmap-day__count'>{doneCount}/{day.tasks.length}</span>
+            </div>
+            <ul className='roadmap-day__tasks'>
+                {day.tasks.map((task, i) => {
+                    const isDone = completed.has(`${day.day}-${i}`)
+                    return (
+                        <li key={i} className={isDone ? 'roadmap-day__task--done' : ''}>
+                            <label className='roadmap-day__check'>
+                                <input
+                                    type='checkbox'
+                                    checked={isDone}
+                                    onChange={(e) => onToggle(day.day, i, e.target.checked)}
+                                />
+                                <span>{task}</span>
+                            </label>
+                        </li>
+                    )
+                })}
+            </ul>
         </div>
-        <ul className='roadmap-day__tasks'>
-            {day.tasks.map((task, i) => (
-                <li key={i}>
-                    <span className='roadmap-day__bullet' />
-                    {task}
-                </li>
-            ))}
-        </ul>
-    </div>
-)
+    )
+}
 
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
@@ -65,6 +80,7 @@ const Interview = () => {
     const [ downloading, setDownloading ] = useState(false)
     const navigate = useNavigate()
     const { startMock, submitting: startingMock, error: mockError } = useMock()
+    const { completed, toggleTask, error: progressError } = useRoadmapProgress(interviewId)
 
     const handleStartMock = async () => {
         const session = await startMock(interviewId)
@@ -97,6 +113,10 @@ const Interview = () => {
     const scoreColor =
         report.matchScore >= 80 ? 'score--high' :
             report.matchScore >= 60 ? 'score--mid' : 'score--low'
+
+    const totalTasks = report.preparationPlan.reduce((sum, d) => sum + d.tasks.length, 0)
+    const doneTasks = completed.size
+    const progressPercent = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0
 
 
     return (
@@ -181,9 +201,18 @@ const Interview = () => {
                                 <h2>Preparation Road Map</h2>
                                 <span className='content-header__count'>{report.preparationPlan.length}-day plan</span>
                             </div>
+
+                            <div className='roadmap-progress'>
+                                <div className='roadmap-progress__bar'>
+                                    <div className='roadmap-progress__fill' style={{ width: `${progressPercent}%` }} />
+                                </div>
+                                <span>{doneTasks}/{totalTasks} tasks done ({progressPercent}%)</span>
+                                {progressError && <p className='roadmap-progress__error'>{progressError}</p>}
+                            </div>
+
                             <div className='roadmap-list'>
                                 {report.preparationPlan.map((day) => (
-                                    <RoadMapDay key={day.day} day={day} />
+                                    <RoadMapDay key={day.day} day={day} completed={completed} onToggle={toggleTask} />
                                 ))}
                             </div>
                         </section>

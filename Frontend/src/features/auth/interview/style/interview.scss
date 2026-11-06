@@ -505,3 +505,56 @@ $severity-low: #3fb950;
         font-size: 0.8rem;
     }
 }
+// ── Roadmap progress (checkbox + progress bar) ───────────────────────────────
+.roadmap-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    color: $text-muted;
+
+    &__bar {
+        height: 8px;
+        background-color: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    &__fill {
+        height: 100%;
+        background-color: $accent;
+        border-radius: 999px;
+        transition: width 0.3s ease;
+    }
+
+    &__error {
+        color: #ff4d4d;
+        font-size: 0.8rem;
+    }
+}
+
+.roadmap-day__count {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: $text-muted;
+}
+
+.roadmap-day__check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    cursor: pointer;
+
+    input {
+        flex-shrink: 0;
+        margin-top: 4px;
+        accent-color: $accent;
+        cursor: pointer;
+    }
+}
+
+.roadmap-day__task--done span {
+    text-decoration: line-through;
+    opacity: 0.55;
+}

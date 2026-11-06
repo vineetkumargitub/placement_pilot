@@ -6,6 +6,7 @@ import Home from "./features/auth/interview/pages/Home";
 import Interview from "./features/auth/interview/pages/interview";
 import MockInterview from "./features/mock/pages/MockInterview";
 import AtsAnalyzer from "./features/ats/pages/AtsAnalyzer";
+import Dashboard from "./features/progress/pages/Dashboard";
 
 export const router = createBrowserRouter([
     {
@@ -31,5 +32,9 @@ export const router = createBrowserRouter([
         {
         path: "/ats/:interviewId",
         element: <Protected><AtsAnalyzer /></Protected>
+    },
+        {
+        path: "/dashboard",
+        element: <Protected><Dashboard /></Protected>
     }
 ])
