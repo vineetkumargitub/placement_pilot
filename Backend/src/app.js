@@ -16,6 +16,7 @@ const interviewRouter=require("./routes/interview.routes")
 const mockRouter = require("./routes/mock.routes")
 const atsRouter = require("./routes/ats.routes")
 const progressRouter = require("./routes/progress.routes")
+const jobRouter = require("./routes/job.routes")
 
 //using all routes here
 app.use("/api/auth",authRouter)
@@ -23,5 +24,6 @@ app.use("/api/interview",interviewRouter)
 app.use("/api/mock", mockRouter)
 app.use("/api/ats", atsRouter)
 app.use("/api/progress", progressRouter)
+app.use("/api/jobs", jobRouter)
 
 module.exports=app

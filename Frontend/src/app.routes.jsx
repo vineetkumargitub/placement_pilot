@@ -7,6 +7,7 @@ import Interview from "./features/auth/interview/pages/interview";
 import MockInterview from "./features/mock/pages/MockInterview";
 import AtsAnalyzer from "./features/ats/pages/AtsAnalyzer";
 import Dashboard from "./features/progress/pages/Dashboard";
+import JobTracker from "./features/jobs/pages/JobTracker";
 
 export const router = createBrowserRouter([
     {
@@ -36,5 +37,9 @@ export const router = createBrowserRouter([
         {
         path: "/dashboard",
         element: <Protected><Dashboard /></Protected>
+    },
+        {
+        path: "/jobs",
+        element: <Protected><JobTracker /></Protected>
     }
 ])

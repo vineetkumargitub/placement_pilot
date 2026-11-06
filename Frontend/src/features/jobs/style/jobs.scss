@@ -1,0 +1,281 @@
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$bg-panel: #1c2230;
+$bg-input: #1e2535;
+$border-color: #2a3348;
+$text-primary: #e6edf3;
+$text-muted: #7d8590;
+$accent: #ff2d78;
+$good: #3fb950;
+$mid: #f5a623;
+$bad: #ff4d4d;
+$blue: #58a6ff;
+$purple: #a371f7;
+
+.jobs-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg-page;
+    color: $text-primary;
+    padding: 1.5rem;
+}
+
+.jobs-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.jobs-link {
+    color: $accent;
+    text-decoration: none;
+    font-size: 0.9rem;
+    &:hover { text-decoration: underline; }
+}
+
+.jobs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.jobs-title { font-size: 1.7rem; }
+.jobs-subtitle { color: $text-muted; font-size: 0.9rem; margin-top: 0.2rem; }
+.jobs-error { color: $bad; font-size: 0.9rem; }
+.jobs-empty { color: $text-muted; text-align: center; padding: 1rem; }
+
+// ── stats ──
+.jobs-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.8rem;
+    div {
+        background: $bg-card;
+        border: 1px solid $border-color;
+        border-radius: 0.85rem;
+        padding: 0.8rem 1rem;
+        display: flex;
+        flex-direction: column;
+    }
+    strong { font-size: 1.5rem; }
+    span { color: $text-muted; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+}
+
+.jobs-search {
+    width: 100%;
+    max-width: 380px;
+    background: $bg-input;
+    border: 1px solid $border-color;
+    color: $text-primary;
+    border-radius: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    outline: none;
+    &:focus { border-color: $accent; }
+}
+
+// ── board ──
+.jobs-board {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(250px, 1fr);
+    gap: 0.9rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    align-items: start;
+}
+
+.jobs-col {
+    background: $bg-card;
+    border: 1px solid $border-color;
+    border-top-width: 3px;
+    border-radius: 0.9rem;
+    padding: 0.8rem;
+    min-height: 220px;
+    transition: border-color 0.15s, background 0.15s;
+
+    &--wishlist { border-top-color: $text-muted; }
+    &--applied { border-top-color: $blue; }
+    &--interview { border-top-color: $purple; }
+    &--offer { border-top-color: $good; }
+    &--rejected { border-top-color: $bad; }
+
+    &--over {
+        background: $bg-panel;
+        border-color: $accent;
+    }
+
+    &__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.7rem;
+        h3 { font-size: 0.95rem; }
+        span {
+            background: $bg-panel;
+            border-radius: 999px;
+            padding: 0.1rem 0.6rem;
+            font-size: 0.75rem;
+            color: $text-muted;
+        }
+    }
+    &__cards { display: flex; flex-direction: column; gap: 0.65rem; }
+    &__empty { color: $text-muted; font-size: 0.8rem; text-align: center; padding: 1.2rem 0; opacity: 0.6; }
+}
+
+// ── card ──
+.jobs-card {
+    background: $bg-panel;
+    border: 1px solid $border-color;
+    border-radius: 0.7rem;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    cursor: grab;
+
+    &:active { cursor: grabbing; }
+    &--dragging { opacity: 0.4; }
+
+    &__company { font-weight: 700; font-size: 0.98rem; }
+    &__role { color: $text-muted; font-size: 0.86rem; }
+    &__meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; font-size: 0.76rem; color: $text-muted; }
+    &__notes {
+        font-size: 0.8rem;
+        color: $text-muted;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    &__footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.3rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid $border-color;
+        select {
+            background: $bg-input;
+            color: $text-primary;
+            border: 1px solid $border-color;
+            border-radius: 0.4rem;
+            padding: 0.25rem 0.4rem;
+            font-size: 0.78rem;
+        }
+    }
+    &__actions {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        a, button {
+            background: none;
+            border: none;
+            color: $accent;
+            cursor: pointer;
+            padding: 0;
+            font-size: inherit;
+            text-decoration: none;
+            &:hover { text-decoration: underline; }
+        }
+    }
+}
+
+.jobs-badge {
+    width: fit-content;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: $bg-card;
+    color: $text-muted;
+    &--due { background: rgba($mid, 0.18); color: $mid; font-weight: 600; }
+}
+
+.jobs-plan {
+    width: fit-content;
+    max-width: 100%;
+    text-align: left;
+    background: rgba($purple, 0.14);
+    color: $purple;
+    border: none;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// ── modal ──
+.jobs-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 50;
+}
+
+.jobs-modal {
+    width: 100%;
+    max-width: 640px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+
+    h2 { font-size: 1.2rem; }
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.8rem;
+        color: $text-muted;
+    }
+    input, select, textarea {
+        background: $bg-input;
+        color: $text-primary;
+        border: 1px solid $border-color;
+        border-radius: 0.5rem;
+        padding: 0.55rem 0.7rem;
+        font-family: inherit;
+        font-size: 0.9rem;
+        outline: none;
+        &:focus { border-color: $accent; }
+    }
+    textarea { resize: vertical; }
+
+    &__actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+}
+
+.button.secondary-button {
+    background-color: $bg-panel;
+    color: $text-primary;
+    border: 1px solid $border-color;
+}
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+// Home par do links ek saath ("My Progress" aur "Job Tracker")
+.dashboard-link + .dashboard-link { margin-left: 0.6rem; }
+
+@media (max-width: 600px) {
+    .jobs-grid { grid-template-columns: 1fr; }
+}
