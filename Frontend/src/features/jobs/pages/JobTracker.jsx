@@ -17,7 +17,7 @@ const EMPTY_FORM = {
     salary: "", notes: "", appliedDate: "", followUpDate: "", interviewReport: ""
 }
 
-// Date-only fields UTC midnight par store hote hain, isliye UTC mein hi dikhao (warna ek din peeche dikh sakta hai)
+
 const formatDate = (d) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" })
 const dateInputValue = (d) => d ? String(d).slice(0, 10) : ""
 const todayKey = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
@@ -29,7 +29,7 @@ const formFromApplication = (a) => ({
     interviewReport: a.interviewReport || ""
 })
 
-// ── Add / Edit form (modal) ──────────────────────────────────────────────────
+
 const JobForm = ({ initial, reports, saving, onSave, onClose }) => {
     const [ form, setForm ] = useState(initial)
     const [ formError, setFormError ] = useState("")
@@ -100,12 +100,11 @@ const JobForm = ({ initial, reports, saving, onSave, onClose }) => {
     )
 }
 
-// ── Main page ────────────────────────────────────────────────────────────────
 const JobTracker = () => {
     const navigate = useNavigate()
     const { applications, reports, loading, saving, error, load, create, update, remove, moveTo } = useJobs()
 
-    const [ formTarget, setFormTarget ] = useState(null)   // null = band, "new" = naya, object = edit
+    const [ formTarget, setFormTarget ] = useState(null)   
     const [ query, setQuery ] = useState("")
     const [ draggingId, setDraggingId ] = useState(null)
     const [ dragOver, setDragOver ] = useState(null)

@@ -40,6 +40,7 @@ if (generating) {
                 <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
                 <Link to="/dashboard" className='dashboard-link'>📊 My Progress</Link>
                                 <Link to="/jobs" className='dashboard-link'>💼 Job Tracker</Link>
+                                                <Link to="/account" className='dashboard-link'>⚙️ Account</Link>
             </header>
 
             {/* Main Card */}

@@ -22,7 +22,6 @@ export const useJobs = () => {
         }
     }, [])
 
-    // Form wale actions { ok, message } return karte hain, taaki form khud error dikha sake
     const create = useCallback(async (form) => {
         setSaving(true)
         try {
@@ -59,7 +58,7 @@ export const useJobs = () => {
         }
     }, [])
 
-    // Drag-and-drop / "Move to" dropdown: pehle UI badlo (turant), phir server. Fail ho to wapas.
+
     const moveTo = async (id, status) => {
         const current = applications.find(a => a._id === id)
         if (!current || current.status === status) return
