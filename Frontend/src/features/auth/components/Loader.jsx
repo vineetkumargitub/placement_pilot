@@ -12,4 +12,5 @@ const Loader = ({ text = "Loading..." }) => {
     )
 }
 
+
 export default Loader

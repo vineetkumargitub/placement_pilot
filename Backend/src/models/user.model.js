@@ -14,7 +14,13 @@ const userSchema=new mongoose.Schema({
     password:{
         type:String,
         required:true
+    },
+      // Password badalne ka time. Isse purane login tokens (doosri devices) band ho jaate hain.
+    passwordChangedAt:{
+        type:Date,
+        default:null
     }
+
 })
 
 const userModel=mongoose.model("users",userSchema)
