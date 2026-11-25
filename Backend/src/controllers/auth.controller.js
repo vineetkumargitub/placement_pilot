@@ -33,7 +33,14 @@ const token=jwt.sign(
     process.env.JWT_SECRET,
     { expiresIn: "1d" }
 )
-res.cookie("token",token)
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000,
+    path: "/"
+};
+res.cookie("token",token, cookieOptions)
 
 
 res.status(201).json({
@@ -64,7 +71,16 @@ async function loginUserController(req,res){
         process.env.JWT_SECRET,
         { expiresIn: "1d" }
     )
-    res.cookie("token",token)
+
+    const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000,
+    path: "/"
+};
+
+    res.cookie("token",token, cookieOptions)
 
     res.status(200).json({
         message:"User logged in successfully",
