@@ -12,11 +12,8 @@ async function generateInterViewReportController(req, res) {
     try {
         const { selfDescription, jobDescription } = req.body
 
-        if (!jobDescription) {
+        if (typeof jobDescription !== "string" || !jobDescription.trim()) {
             return res.status(400).json({ message: "Job description is required." })
-        }
-        if (typeof jobDescription !== "string" || jobDescription.trim().length < 20) {
-            return res.status(400).json({ message: "Please provide a complete job description (at least 20 characters)." })
         }
         if (!req.file && !selfDescription) {
             return res.status(400).json({ message: "Upload a resume or add a self description." })
