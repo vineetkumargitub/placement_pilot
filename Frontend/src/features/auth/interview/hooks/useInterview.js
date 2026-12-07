@@ -98,9 +98,12 @@ const getReports = async () => {
             link.setAttribute("download", `resume_${interviewReportId}.pdf`)
             document.body.appendChild(link)
             link.click()
+            link.remove()
+            window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
         }
         catch (error) {
-            console.log(error)
+            console.error("Resume PDF download failed:", error.response?.data || error.message)
+            throw new Error(error.response?.data?.message || "Could not generate the resume PDF. Please try again.")
         } finally {
             setLoading(false)
         }

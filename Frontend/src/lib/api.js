@@ -5,18 +5,18 @@ const api = axios.create({
     withCredentials: true
 })
 
-// Keep the httpOnly cookie as the primary credential. This session-only fallback
-// supports browsers that do not send cross-origin cookies for the API host.
+// Keep the httpOnly cookie as the primary credential. The persisted bearer token
+// also supports cross-origin deployments and survives page refreshes.
 api.interceptors.request.use((config) => {
-    const token = window.sessionStorage.getItem("authToken")
+    const token = window.localStorage.getItem("authToken")
     if (token) config.headers.Authorization = `Bearer ${token}`
     return config
 })
 
 export const saveAuthToken = (token) => {
-    if (token) window.sessionStorage.setItem("authToken", token)
+    if (token) window.localStorage.setItem("authToken", token)
 }
 
-export const clearAuthToken = () => window.sessionStorage.removeItem("authToken")
+export const clearAuthToken = () => window.localStorage.removeItem("authToken")
 
 export default api
