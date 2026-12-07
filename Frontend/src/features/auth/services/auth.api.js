@@ -1,14 +1,9 @@
-import axios from "axios"
-
-const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
-    withCredentials: true
-})
+import api, { clearAuthToken, saveAuthToken } from "../../../lib/api"
 
 export async function register({ username, email, password }) {
     try {
         const response = await api.post('/api/auth/register', { username, email, password });
-            
+        saveAuthToken(response.data.token)
         return response.data
     }
     catch (error) {
@@ -20,6 +15,7 @@ export async function register({ username, email, password }) {
 export async function login({ email, password }) {
     try {
         const response = await api.post('/api/auth/login', { email, password })
+        saveAuthToken(response.data.token)
         return response.data
     }
       catch (err) {
@@ -31,6 +27,7 @@ export async function login({ email, password }) {
 export async function logout() {
     try {
         const response = await api.get('/api/auth/logout') 
+        clearAuthToken()
         return response.data
     }
     catch (err) {

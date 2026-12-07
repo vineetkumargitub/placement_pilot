@@ -15,14 +15,23 @@ async function generateInterViewReportController(req, res) {
         if (!jobDescription) {
             return res.status(400).json({ message: "Job description is required." })
         }
+        if (typeof jobDescription !== "string" || jobDescription.trim().length < 20) {
+            return res.status(400).json({ message: "Please provide a complete job description (at least 20 characters)." })
+        }
         if (!req.file && !selfDescription) {
             return res.status(400).json({ message: "Upload a resume or add a self description." })
         }
 
         let resumeText = ""
         if (req.file) {
+            if (req.file.mimetype !== "application/pdf") {
+                return res.status(400).json({ message: "Please upload your resume as a PDF file." })
+            }
             const parsed = await (new pdfParse.PDFParse({ data: req.file.buffer })).getText()
-            resumeText = parsed.text
+            resumeText = parsed.text?.trim() || ""
+            if (!resumeText) {
+                return res.status(400).json({ message: "We could not extract text from that PDF. Please upload a text-based PDF or add a self-description." })
+            }
         }
 
         const interViewReportByAi = await generateInterviewReport({
@@ -45,9 +54,9 @@ async function generateInterViewReportController(req, res) {
         })
     } catch (err) {
         console.error(err)
-        const busy = err.status === 503 || err.status === 429
+        const busy = err.status === 503 || err.status === 429 || err.status === 500 && /overloaded|temporar/i.test(err.message || "")
         res.status(busy ? 503 : 500).json({
-            message: busy ? "The AI service is busy. Please try again in a minute." : "Failed to generate report."
+            message: busy ? "The AI service is busy. Please try again in a minute." : "Failed to generate your interview strategy. Check the server AI configuration and try again."
         })
     }
 }

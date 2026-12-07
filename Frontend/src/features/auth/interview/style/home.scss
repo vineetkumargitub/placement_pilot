@@ -312,6 +312,11 @@ background: linear-gradient(135deg, $accent 0%, color.adjust($accent, $lightness
     transition: opacity 0.2s, transform 0.1s;
     font-family: $font-stack;
 
+    &:disabled {
+        opacity: 0.65;
+        cursor: wait;
+    }
+
     &:hover {
         opacity: 0.9;
     }
@@ -319,6 +324,12 @@ background: linear-gradient(135deg, $accent 0%, color.adjust($accent, $lightness
     &:active {
         transform: scale(0.98);
     }
+}
+
+.generation-error {
+    color: #ff8aa8;
+    font-size: 0.85rem;
+    margin: 0;
 }
 
 .recent-reports{

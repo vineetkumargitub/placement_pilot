@@ -3,7 +3,9 @@ const tokenBlacklistModel = require("../models/blacklist.model")
 const userModel = require("../models/user.model")
 
 async function authUser(req, res, next) {
-    const token = req.cookies.token
+    const authorization = req.get("authorization") || ""
+    const bearerToken = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : null
+    const token = req.cookies?.token || bearerToken
     if (!token) {
         return res.status(401).json({ message: "Access denied. No token provided." })
     }

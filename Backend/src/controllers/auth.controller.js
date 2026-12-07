@@ -46,6 +46,7 @@ res.cookie("token",token, cookieOptions)
 res.status(201).json({
     message:"User registered successfully",
     user:{id:user._id,username:user.username,email:user.email},
+    token,
 })
 }
 
@@ -85,16 +86,24 @@ async function loginUserController(req,res){
     res.status(200).json({
         message:"User logged in successfully",
         user:{id:user._id,username:user.username,email:user.email},
+        token,
     })
 }
 
 async function logoutUserController(req,res){
-    const token=req.cookies.token
+    const authorization = req.get("authorization") || ""
+    const bearerToken = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : null
+    const token = req.cookies?.token || bearerToken
 
     if(token){
         await tokenBlacklistModel.create({token})
     } 
-    res.clearCookie("token")
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        path: "/"
+    })
     res.status(200).json({
         message:"User logged out successfully"
     })

@@ -140,7 +140,7 @@ async function changePasswordController(req, res) {
     const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: "1d" })
     res.cookie("token", token, cookieOptions)
 
-    res.status(200).json({ message: "Password changed successfully." })
+    res.status(200).json({ message: "Password changed successfully.", token })
 }
 
 /** DELETE /api/account   body: { password }   (login zaroori) -> user ka saara data hamesha ke liye delete */
@@ -174,7 +174,9 @@ async function deleteAccountController(req, res) {
     ])
     await userModel.deleteOne({ _id: userId })
 
-    const token = req.cookies?.token
+    const authorization = req.get("authorization") || ""
+    const bearerToken = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : null
+    const token = req.cookies?.token || bearerToken
     if (token) await tokenBlacklistModel.create({ token })
     res.clearCookie("token", { httpOnly: cookieOptions.httpOnly, secure: cookieOptions.secure, sameSite: cookieOptions.sameSite })
 

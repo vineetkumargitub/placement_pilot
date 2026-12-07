@@ -15,8 +15,10 @@ const app = express();
 // Allowed frontend URLs
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://placement-pilot-1.onrender.com"
-];
+    "https://placement-pilot-1.onrender.com",
+    "https://placement-pilot-1-0.onrender.com",
+    process.env.FRONTEND_URL
+].filter(Boolean);
 
 // CORS configuration
 app.use(cors({

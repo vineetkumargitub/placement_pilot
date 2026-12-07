@@ -37,7 +37,7 @@ const generateReport = async ({ jobDescription, selfDescription, resumeFile }) =
             "Generate report failed:",
             error.response?.data || error.message
         );
-        return null;
+        throw new Error(error.response?.data?.message || "Could not generate the interview strategy. Please try again.");
     } finally {
         setLoading(false);
     }

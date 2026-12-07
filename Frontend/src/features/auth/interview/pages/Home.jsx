@@ -10,16 +10,33 @@ const Home = () => {
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const [ generating, setGenerating ] = useState(false)
+    const [ error, setError ] = useState("")
     const resumeInputRef = useRef()
 
     const navigate = useNavigate()
 
    const handleGenerateReport = async () => {
+    const resumeFile = resumeInputRef.current?.files?.[0]
+    if (!jobDescription.trim()) {
+        setError("Please add the job description.")
+        return
+    }
+    if (!resumeFile && !selfDescription.trim()) {
+        setError("Upload a PDF resume or add a self-description.")
+        return
+    }
+    if (resumeFile && resumeFile.type !== "application/pdf") {
+        setError("Please upload your resume as a PDF file.")
+        return
+    }
+    setError("")
     setGenerating(true)
     try {
-        const resumeFile = resumeInputRef.current.files[ 0 ]
         const data = await generateReport({ jobDescription, selfDescription, resumeFile })
         if (data) navigate(`/interview/${data._id}`)
+        else setError("Strategy generation failed. Please check your connection and backend AI configuration, then try again.")
+    } catch (generationError) {
+        setError(generationError.message)
     } finally {
         setGenerating(false)
     }
@@ -60,9 +77,10 @@ if (generating) {
                             onChange={(e) => { setJobDescription(e.target.value) }}
                             className='panel__textarea'
                             placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
-                            maxLength={5000}
+                            maxLength={10000}
+                            value={jobDescription}
                         />
-                        <div className='char-counter'>0 / 5000 chars</div>
+                        <div className='char-counter'>{jobDescription.length} / 10000 chars</div>
                     </div>
 
                     {/* Vertical Divider */}
@@ -88,8 +106,8 @@ if (generating) {
                                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>
                                 </span>
                                 <p className='dropzone__title'>Click to upload or drag &amp; drop</p>
-                                <p className='dropzone__subtitle'>PDF or DOCX (Max 5MB)</p>
-                                <input ref={resumeInputRef} hidden type='file' id='resume' name='resume' accept='.pdf,.docx' />
+                                <p className='dropzone__subtitle'>PDF only (Max 5MB)</p>
+                                <input ref={resumeInputRef} hidden type='file' id='resume' name='resume' accept='.pdf,application/pdf' />
                             </label>
                         </div>
 
@@ -121,9 +139,11 @@ if (generating) {
                 {/* Card Footer */}
                 <div className='interview-card__footer'>
                     <span className='footer-info'>AI-Powered Strategy Generation &bull; Approx 30s</span>
+                    {error && <p className='generation-error' role='alert'>{error}</p>}
                     <button
                         onClick={handleGenerateReport}
-                        className='generate-btn'>
+                        className='generate-btn'
+                        disabled={generating}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" /></svg>
                         Generate My Interview Strategy
                     </button>
