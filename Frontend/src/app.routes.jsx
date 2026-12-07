@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createHashRouter } from "react-router";
 import Login from "./features/auth/pages/Login";
 import Register from "./features/auth/pages/Register";
 import Protected from "./features/auth/components/protected";
@@ -12,7 +12,8 @@ import Account from "./features/account/pages/Account";
 import ForgotPassword from "./features/account/pages/ForgotPassword";
 import ResetPassword from "./features/account/pages/ResetPassword";
 
-export const router = createBrowserRouter([
+// Hash-based paths work on static hosts without a server-side SPA rewrite.
+export const router = createHashRouter([
     {
         path: "/login",
         element: <Login />

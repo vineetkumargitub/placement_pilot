@@ -64,7 +64,7 @@ async function forgotPasswordController(req, res) {
 
         const clientUrl = process.env.CLIENT_URL || "http://localhost:5173"
         try {
-            await sendPasswordResetEmail(user.email, `${clientUrl}/reset-password/${token}`)
+            await sendPasswordResetEmail(user.email, `${clientUrl}/#/reset-password/${token}`)
         } catch (err) {
             // Email fail hua to bhi user ko wahi jawab (warna pata chal jata ki account hai)
             console.error("Password reset email failed:", err.message)
