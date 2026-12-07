@@ -15,7 +15,6 @@ const app = express();
 // Allowed frontend URLs
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://placement-pilot-blush.vercel.app",
     "https://placement-pilot-1.onrender.com"
 ];
 
